@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue Jeux Vidéo • AJAX + JSON</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="py-4 border-bottom bg-body sticky-top">
+        <div class="container d-flex flex-wrap align-items-center gap-3 justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+                <i class="fa-solid fa-gamepad fa-2x text-primary"></i>
+                <div>
+                    <h1 class="h3 mb-0">Catalogue Jeux Vidéo</h1>
+                    <p class="text-secondary mb-0 small">AJAX + JSON • Filtres • Animations • Favoris</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button id="btn-random" class="btn btn-outline-primary">
+                    <i class="fa-solid fa-shuffle me-2"></i>Aléatoire
+                </button>
+                <button id="btn-favorites-toggle" class="btn btn-outline-warning" aria-pressed="false">
+                    <i class="fa-solid fa-star me-2"></i>Favoris
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-4">
+        <!-- Contrôles -->
+        <section class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                    <div class="col-12 col-md-4">
+                        <label for="select-game" class="form-label">Sélection rapide</label>
+                        <select id="select-game" class="form-select">
+                            <option value="">— Choisir un jeu —</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label for="input-search" class="form-label">Recherche (titre, genre, studio)</label>
+                        <input id="input-search" type="search" class="form-control" placeholder="Ex: action, RPG, Nintendo...">
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label for="select-platform" class="form-label">Plateforme</label>
+                        <select id="select-platform" class="form-select">
+                            <option value="">Toutes</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label for="select-sort" class="form-label">Trier par</label>
+                        <select id="select-sort" class="form-select">
+                            <option value="title-asc">Titre A→Z</option>
+                            <option value="title-desc">Titre Z→A</option>
+                            <option value="rating-desc">Note ↓</option>
+                            <option value="rating-asc">Note ↑</option>
+                            <option value="date-desc">Date ↓</option>
+                            <option value="date-asc">Date ↑</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Résumé -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="small text-secondary" id="summary-count">0 jeu(x) affiché(s)</div>
+            <div class="small text-secondary" id="summary-active">Filtres: aucun</div>
+        </div>
+
+        <!-- Grille des cartes -->
+        <section id="cards-grid" class="row g-4">
+            <!-- Squelettes de chargement -->
+        </section>
+    </main>
+
+    <!-- Modal détails -->
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailsModalLabel">Détails du jeu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- Contenu injecté -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
